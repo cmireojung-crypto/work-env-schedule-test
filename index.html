@@ -1030,9 +1030,15 @@ function doPost(e) {
         return { year: currentYear, month: currentMonth };
     }
 
-    let googleScriptUrl = "";
+    let googleScriptUrl = DEFAULT_GOOGLE_SCRIPT_URL;
     try {
-        googleScriptUrl = localStorage.getItem("work_env_test_google_script_url") || DEFAULT_GOOGLE_SCRIPT_URL;
+        // 테스트 버전 전용 키 사용 (기존 운영 시트 URL 잔존 방지)
+        const savedTestUrl = localStorage.getItem("work_env_test_google_script_url_v1");
+        if (savedTestUrl && savedTestUrl.startsWith("https://script.google.com/")) {
+            googleScriptUrl = savedTestUrl;
+        } else {
+            localStorage.setItem("work_env_test_google_script_url_v1", DEFAULT_GOOGLE_SCRIPT_URL);
+        }
     } catch (e) {
         googleScriptUrl = DEFAULT_GOOGLE_SCRIPT_URL;
     }
@@ -2464,7 +2470,12 @@ function doPost(e) {
         refreshUI(true);
         createBaseSnapshot();
 
-        openStartupFileModal();
+        // 테스트용 구글 시트 URL이 내장되어 있으므로 접속 즉시 자동 연결
+        if (googleScriptUrl) {
+            connectAndLoadGoogleSheet(false);
+        } else {
+            openStartupFileModal();
+        }
     };
 
     function initTodayMonth() {
@@ -2564,7 +2575,11 @@ function doPost(e) {
                 return;
             }
             googleScriptUrl = val;
-            try { localStorage.setItem("work_env_test_google_script_url", val); } catch (e) {}
+            try {
+                localStorage.setItem("work_env_test_google_script_url_v1", val);
+                localStorage.removeItem(LOCAL_SHEET_CACHE_KEY);
+            } catch (e) {}
+            isSheetConnected = false;
             updateScriptUrlStatusUI(true);
             connectAndLoadGoogleSheet(false);
         });
@@ -2573,7 +2588,9 @@ function doPost(e) {
             const inputVal = document.getElementById('googleScriptUrlInput')?.value.trim();
             if (inputVal && inputVal.startsWith('https://script.google.com/')) {
                 googleScriptUrl = inputVal;
-                try { localStorage.setItem("work_env_test_google_script_url", inputVal); } catch (e) {}
+                try {
+                    localStorage.setItem("work_env_test_google_script_url_v1", inputVal);
+                } catch (e) {}
                 updateScriptUrlStatusUI(true);
             }
             connectAndLoadGoogleSheet(false);
