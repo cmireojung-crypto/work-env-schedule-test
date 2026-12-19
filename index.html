@@ -7,8 +7,8 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="측정팀 테스트">
-    <title>작업환경측정 일정표 테스트 (v1.0)</title>
+    <meta name="apple-mobile-web-app-title" content="측정팀 일정">
+    <title>작업환경부 측정팀 일정 관리 (v1.2.0)</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
@@ -159,15 +159,12 @@
 <header class="bg-slate-900 text-white shrink-0 z-40 shadow-md">
     <div class="max-w-full px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
         <div class="flex items-center space-x-2.5 min-w-0">
-            <div class="brand-icon-box bg-amber-600 p-2 rounded-lg text-white shrink-0">
-                <i class="fa-solid fa-flask text-base sm:text-lg"></i>
+            <div class="brand-icon-box bg-emerald-600 p-2 rounded-lg text-white shrink-0">
+                <i class="fa-solid fa-table-cells text-base sm:text-lg"></i>
             </div>
             <div class="min-w-0">
-                <div class="flex items-center space-x-1.5">
-                    <h1 class="font-bold text-sm sm:text-base leading-tight truncate">작업환경측정 일정표 테스트 (v1.0)</h1>
-                    <span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[10px] font-bold shrink-0">TEST</span>
-                </div>
-                <p id="loadedFileName" class="text-[10.5px] sm:text-[11px] text-slate-400 truncate">구글 시트 [작업환경측정 테스트] 연동 대기</p>
+                <h1 class="font-bold text-sm sm:text-base leading-tight truncate">작업환경부 측정팀 일정 관리</h1>
+                <p id="loadedFileName" class="text-[10.5px] sm:text-[11px] text-slate-400 truncate">구글 시트 [작업환경측정 일정표] 연동 대기</p>
             </div>
         </div>
 
@@ -278,16 +275,16 @@
         <!-- Header -->
         <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between border-b border-slate-800 shrink-0">
             <div class="flex items-center space-x-3">
-                <div class="bg-amber-600 p-2.5 rounded-xl text-white shadow-md">
-                    <i class="fa-solid fa-flask text-lg"></i>
+                <div class="bg-emerald-600 p-2.5 rounded-xl text-white shadow-md">
+                    <i class="fa-solid fa-bolt text-lg"></i>
                 </div>
                 <div>
-                    <h3 class="font-bold text-sm sm:text-base">구글 시트 [작업환경측정 테스트] 필수 연결</h3>
-                    <p class="text-[11px] text-slate-400 mt-0.5">테스트용 구글 시트와 정상 연동되어야 사용할 수 있습니다</p>
+                    <h3 class="font-bold text-sm sm:text-base">구글 시트 [작업환경측정 일정표] 필수 연결</h3>
+                    <p class="text-[11px] text-slate-400 mt-0.5">구글 시트와 정상 연동되어야 프로그램을 사용할 수 있습니다</p>
                 </div>
             </div>
-            <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[11px] font-bold shrink-0">
-                <i class="fa-solid fa-flask mr-1"></i>테스트 v1.0
+            <span class="px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[11px] font-bold shrink-0">
+                <i class="fa-solid fa-lock mr-1"></i>연동 필수
             </span>
         </div>
 
@@ -338,7 +335,7 @@
                 </div>
 
                 <ol class="space-y-2 text-[11.5px] leading-relaxed pl-4 list-decimal marker:font-bold marker:text-blue-600">
-                    <li>구글 드라이브에서 <strong>"작업환경측정 테스트"</strong> 스프레드시트를 엽니다.</li>
+                    <li>구글 드라이브에서 <strong>"작업환경측정 일정표"</strong> 스프레드시트를 엽니다.</li>
                     <li>
                         상단 메뉴 <strong>[확장 프로그램] → [Apps Script]</strong>를 열고 기존 코드를 지운 뒤 아래 코드를 붙여넣으세요.
                         <div class="mt-1.5 flex items-center space-x-2">
@@ -383,7 +380,7 @@
         </div>
         <div class="p-5 space-y-3.5 text-xs text-slate-700">
             <p class="leading-relaxed font-semibold text-slate-900">
-                현재 화면을 불러온 이후 다른 사용자가 구글 시트(<span id="conflictFileName" class="text-amber-700 font-bold">작업환경측정 테스트</span>)를 먼저 수정하여 <span class="text-rose-600 underline">덮어쓰기 방지를 위해 저장이 차단</span>되었습니다.
+                현재 화면을 불러온 이후 다른 사용자가 구글 시트(<span id="conflictFileName" class="text-amber-700 font-bold">작업환경측정 일정표</span>)를 먼저 수정하여 <span class="text-rose-600 underline">덮어쓰기 방지를 위해 저장이 차단</span>되었습니다.
             </p>
             <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 text-[11px] space-y-1 text-amber-950">
                 <div class="font-bold flex items-center text-amber-800">
@@ -436,7 +433,8 @@
                     팀원 배포 전 꿀팁 (웹 앱 URL 자동 내장)
                 </div>
                 <p class="text-[11px] text-indigo-900">
-                    HTML 파일 상단의 <code>DEFAULT_GOOGLE_SCRIPT_URL = ""</code> 항목에 배포된 웹 앱 URL을 미리 적어두면, 팀원들이 앱을 설치하자마자 별도 입력 없이 <strong>[연결 및 불러오기]</strong> 버튼만 눌러 즉시 연결할 수 있습니다.
+                    HTML 파일 상단의 <code>DEFAULT_GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw-CPL0aSFe_5GCAQr4XZ9vd7In5gD3Gm7zp2PibCZVlXal-CIoa3KiUQJUTNBWorb2/exec
+"</code> 항목에 배포된 웹 앱 URL을 미리 적어두면, 팀원들이 앱을 설치하자마자 별도 입력 없이 <strong>[연결 및 불러오기]</strong> 버튼만 눌러 즉시 연결할 수 있습니다.
                 </p>
             </div>
 
@@ -880,84 +878,162 @@
 </div>
 
 <script>
-    // ★ 테스트용 구글 시트 웹 앱 URL 자동 내장 (작업환경측정 테스트)
-    const DEFAULT_GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxpOdRLFdPbOnssAlSCT7ezHFc6J2P9u4h-9sgAh0CODZpycIUEbBVHFIY7H2EsXlXV/exec";
+    // ★ 팀원 배포용 기본 구글 시트 웹 앱 URL (여기에 주소를 미리 적어두면 앱 설치 후 바로 자동 연결됩니다)
+    const DEFAULT_GOOGLE_SCRIPT_URL = "";
 
-    // 복사할 Google Apps Script 코드 (구글 시트 [작업환경측정 테스트] 전용 서버)
-    const APPS_SCRIPT_TEMPLATE = `function doGet(e) {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var sheets = ss.getSheets();
-  var result = {
-    title: ss.getName(),
-    url: ss.getUrl(),
-    sheets: {}
-  };
-  for (var i = 0; i < sheets.length; i++) {
-    var sheet = sheets[i];
-    var name = sheet.getName();
-    var lastRow = sheet.getLastRow();
-    var lastCol = sheet.getLastColumn();
-    if (lastRow > 0 && lastCol > 0) {
-      result.sheets[name] = sheet.getRange(1, 1, lastRow, lastCol).getDisplayValues();
-    } else {
-      result.sheets[name] = [];
-    }
-  }
-  return ContentService.createTextOutput(JSON.stringify(result))
-    .setMimeType(ContentService.MimeType.JSON);
+    // 복사할 Google Apps Script 코드 (구글 시트 [작업환경측정 일정표] 전용 서버)
+    const APPS_SCRIPT_TEMPLATE = `/**
+ * 작업환경측정 일정표 - 구글 시트 연동 서버 (Apps Script 웹 앱)  v1.2.0
+ * 사용법: 구글 시트 [확장 프로그램] > [Apps Script]에 전체 붙여넣기 > [배포] > [새 배포] > 웹 앱
+ *        (액세스 권한: 모든 사용자)  / 수정 후에는 [배포 관리] > 연필 > 새 버전 > 배포 (URL 유지)
+ */
+var SERVICE_ID = 'schedule';
+var SCRIPT_VERSION = '1.2.0';
+var META_SHEET = '_META_MEMBERS_';
+var MONTH_SHEET_RE = /^\d{4}-\d{2}월$/;
+
+function jsonOut_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
-function doPost(e) {
+/* 조회: 기본은 전체 시트. ?from=2026-11&to=2027-02 처럼 월 범위를 주면 해당 월만 반환(업무관리 앱용) */
+function doGet(e) {
+  var lock = LockService.getScriptLock();
+  var locked = false;
   try {
+    locked = lock.tryLock(8000); // 저장 중이면 잠시 기다렸다가 읽는다(저장 도중의 빈 시트 방지)
+    var p = (e && e.parameter) || {};
+    var from = String(p.from || '');
+    var to = String(p.to || '');
+    var ss = SpreadsheetApp.getActiveSpreadsheet();
+    var result = {
+      service: SERVICE_ID,
+      version: SCRIPT_VERSION,
+      title: ss.getName(),
+      url: ss.getUrl(),
+      partial: !!(from || to),
+      sheets: {}
+    };
+    var sheets = ss.getSheets();
+    for (var i = 0; i < sheets.length; i++) {
+      var sheet = sheets[i];
+      var name = sheet.getName();
+      var isMeta = (name === META_SHEET);
+      if (!isMeta && !MONTH_SHEET_RE.test(name)) continue; // 월 시트와 메타 시트만 사용
+      if (!isMeta) {
+        var ym = name.substring(0, 7);
+        if (from && ym < from) continue;
+        if (to && ym > to) continue;
+      }
+      var lastRow = sheet.getLastRow();
+      var lastCol = sheet.getLastColumn();
+      result.sheets[name] = (lastRow > 0 && lastCol > 0)
+        ? sheet.getRange(1, 1, lastRow, lastCol).getDisplayValues()
+        : [];
+    }
+    return jsonOut_(result);
+  } catch (err) {
+    return jsonOut_({ status: 'error', service: SERVICE_ID, message: String(err) });
+  } finally {
+    if (locked) { try { lock.releaseLock(); } catch (e2) {} }
+  }
+}
+
+/* 저장: 월 시트(YYYY-MM월)와 메타 시트만 허용. 동시 저장은 잠금으로 순서대로 처리 */
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  var locked = false;
+  try {
+    locked = lock.tryLock(25000);
+    if (!locked) {
+      return jsonOut_({ status: 'error', service: SERVICE_ID, message: '다른 사용자가 저장 중입니다. 잠시 후 다시 시도해 주세요.' });
+    }
     var payload = JSON.parse(e.postData.contents);
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var allSheetsData = payload.sheets || {};
     var stylesData = payload.styles || {};
+    var written = [];
+    var skipped = [];
 
     for (var sheetName in allSheetsData) {
-      var rows = allSheetsData[sheetName];
-      var sheet = ss.getSheetByName(sheetName);
-      if (!sheet) {
-        sheet = ss.insertSheet(sheetName);
-      }
-      if (sheetName.indexOf('_') === 0) {
-        sheet.hideSheet();
-      }
-      sheet.clearContents();
-      if (rows && rows.length > 0) {
-        var maxCols = 0;
-        for (var r = 0; r < rows.length; r++) {
-          if (rows[r].length > maxCols) maxCols = rows[r].length;
-        }
-        var paddedRows = rows.map(function(row) {
-          while (row.length < maxCols) row.push("");
-          return row;
-        });
-        var range = sheet.getRange(1, 1, paddedRows.length, maxCols);
-        range.setValues(paddedRows);
-        range.setWrap(true);
-        range.setVerticalAlignment("middle");
-        range.setHorizontalAlignment("center");
+      if (!allSheetsData.hasOwnProperty(sheetName)) continue;
+      var isMeta = (sheetName === META_SHEET);
+      if (!isMeta && !MONTH_SHEET_RE.test(sheetName)) { skipped.push(sheetName); continue; }
 
-        if (stylesData[sheetName]) {
-          var bgColors = stylesData[sheetName].bg;
-          var fontColors = stylesData[sheetName].fg;
-          if (bgColors && bgColors.length === paddedRows.length) {
-            range.setBackgrounds(bgColors);
-          }
-          if (fontColors && fontColors.length === paddedRows.length) {
-            range.setFontColors(fontColors);
-          }
-        }
+      var rows = allSheetsData[sheetName];
+      if (!Array.isArray(rows)) { skipped.push(sheetName); continue; }
+      var sheet = ss.getSheetByName(sheetName);
+      if (!sheet) sheet = ss.insertSheet(sheetName, ss.getNumSheets()); // 항상 맨 뒤에 추가
+      if (isMeta) sheet.hideSheet();
+
+      if (rows.length === 0) { sheet.clearContents(); written.push(sheetName); continue; }
+
+      var maxCols = 0;
+      for (var r = 0; r < rows.length; r++) {
+        if (rows[r].length > maxCols) maxCols = rows[r].length;
       }
+      var paddedRows = rows.map(function (row) {
+        var copy = row.slice();
+        while (copy.length < maxCols) copy.push('');
+        return copy;
+      });
+
+      // 새 내용을 먼저 쓰고, 남는 영역만 지운다(저장 도중 시트가 비어 보이는 시간을 최소화)
+      var range = sheet.getRange(1, 1, paddedRows.length, maxCols);
+      range.setValues(paddedRows);
+      range.setWrap(true);
+      range.setVerticalAlignment('middle');
+      range.setHorizontalAlignment('center');
+
+      var st = stylesData[sheetName];
+      if (st) {
+        if (st.bg && st.bg.length === paddedRows.length) range.setBackgrounds(st.bg);
+        if (st.fg && st.fg.length === paddedRows.length) range.setFontColors(st.fg);
+      }
+
+      var lastRow = sheet.getLastRow();
+      var lastCol = sheet.getLastColumn();
+      if (lastRow > paddedRows.length) {
+        sheet.getRange(paddedRows.length + 1, 1, lastRow - paddedRows.length, Math.max(lastCol, maxCols)).clear();
+      }
+      if (lastCol > maxCols) {
+        sheet.getRange(1, maxCols + 1, Math.max(lastRow, paddedRows.length), lastCol - maxCols).clear();
+      }
+      written.push(sheetName);
     }
-    return ContentService.createTextOutput(JSON.stringify({ status: "success", url: ss.getUrl() }))
-      .setMimeType(ContentService.MimeType.JSON);
+    SpreadsheetApp.flush();
+    return jsonOut_({ status: 'success', service: SERVICE_ID, version: SCRIPT_VERSION, url: ss.getUrl(), written: written, skipped: skipped });
   } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
-      .setMimeType(ContentService.MimeType.JSON);
+    return jsonOut_({ status: 'error', service: SERVICE_ID, message: String(err) });
+  } finally {
+    if (locked) { try { lock.releaseLock(); } catch (e2) {} }
   }
 }`;
+
+    // 월 시트 이름 규칙: 2026-01월 형식만 일정 시트로 인정 (메모 등 다른 시트를 덮어쓰지 않음)
+    const MONTH_SHEET_NAME_RE = /^\d{4}-\d{2}월$/;
+    function isMonthSheetName(name) { return MONTH_SHEET_NAME_RE.test(String(name || '')); }
+
+    // 업무관리 앱에서 넘어온 일정 등록 요청 (?reg=1&date=2026-12-22&member=이름&text=업체명&cat=신규&support=가,나&noise=1&high=0&low=0)
+    let pendingDeepLink = null;
+    (function readDeepLink() {
+        try {
+            const q = new URLSearchParams(location.search);
+            if (q.get('reg') !== '1') return;
+            const date = (q.get('date') || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+            if (!date) return;
+            pendingDeepLink = {
+                year: parseInt(date[1], 10), month: parseInt(date[2], 10), day: parseInt(date[3], 10),
+                member: (q.get('member') || '').trim(),
+                text: (q.get('text') || '').trim(),
+                cat: (q.get('cat') || '일반').trim(),
+                supports: (q.get('support') || '').split(',').map(s => s.trim()).filter(Boolean),
+                noise: parseInt(q.get('noise') || '0', 10) || 0,
+                high: parseInt(q.get('high') || '0', 10) || 0,
+                low: parseInt(q.get('low') || '0', 10) || 0
+            };
+        } catch (e) { pendingDeepLink = null; }
+    })();
 
     const SUPPORT_COLOR_PALETTES = [
         {
@@ -1006,13 +1082,13 @@ function doPost(e) {
 
     let currentYear = new Date().getFullYear() || 2026;
     let currentMonth = new Date().getMonth() + 1;
-    const TARGET_SPREADSHEET_TITLE = "작업환경측정 테스트";
+    const TARGET_SPREADSHEET_TITLE = "작업환경측정 일정표";
 
     // 모바일/뷰 모드 및 내 일정 필터 상태
     let currentViewMode = window.innerWidth < 768 ? "card" : "table";
     let selectedMyMemberFilter = "ALL";
     try {
-        selectedMyMemberFilter = localStorage.getItem("work_env_test_my_member_filter") || "ALL";
+        selectedMyMemberFilter = localStorage.getItem("work_env_my_member_filter") || "ALL";
     } catch (e) {}
 
     function formatSheetName(year, month) {
@@ -1030,15 +1106,9 @@ function doPost(e) {
         return { year: currentYear, month: currentMonth };
     }
 
-    let googleScriptUrl = DEFAULT_GOOGLE_SCRIPT_URL;
+    let googleScriptUrl = "";
     try {
-        // 테스트 버전 전용 키 사용 (기존 운영 시트 URL 잔존 방지)
-        const savedTestUrl = localStorage.getItem("work_env_test_google_script_url_v1");
-        if (savedTestUrl && savedTestUrl.startsWith("https://script.google.com/")) {
-            googleScriptUrl = savedTestUrl;
-        } else {
-            localStorage.setItem("work_env_test_google_script_url_v1", DEFAULT_GOOGLE_SCRIPT_URL);
-        }
+        googleScriptUrl = localStorage.getItem("work_env_google_script_url") || DEFAULT_GOOGLE_SCRIPT_URL;
     } catch (e) {
         googleScriptUrl = DEFAULT_GOOGLE_SCRIPT_URL;
     }
@@ -1057,7 +1127,6 @@ function doPost(e) {
     let dirtySheets = new Set(); // 실제 변경이 발생한 시트만 추적하여 초고속 저장
     let isMemberStructureDirty = false; // 인원 구성(추가·이동·퇴사·순서·개명) 변경 여부
     let isSavingInProgress = false;
-    let lastLocalSaveTimestamp = 0;
 
     function markSheetDirty(sheetName, cellKey = null) {
         if (sheetName) dirtySheets.add(sheetName);
@@ -1083,7 +1152,7 @@ function doPost(e) {
         "2026-5-1": "근로자의날",
         "2026-5-5": "어린이날",
         "2026-5-24": "부처님오신날", "2026-5-25": "대체공휴일",
-        "2026-6-6": "현충일",
+        "2026-6-3": "지방선거일", "2026-6-6": "현충일",
         "2026-8-15": "광복절", "2026-8-17": "대체공휴일",
         "2026-9-24": "추석연휴", "2026-9-25": "추석", "2026-9-26": "추석연휴", "2026-9-28": "대체공휴일",
         "2026-10-3": "개천절", "2026-10-5": "대체공휴일", "2026-10-9": "한글날",
@@ -1104,7 +1173,7 @@ function doPost(e) {
         "2028-1-1": "신정",
         "2028-1-26": "설날연휴", "2028-1-27": "설날", "2028-1-28": "설날연휴",
         "2028-3-1": "삼일절",
-        "2028-5-1": "근로자의날",
+        "2028-4-12": "국회의원선거", "2028-5-1": "근로자의날",
         "2028-5-2": "부처님오신날",
         "2028-5-5": "어린이날",
         "2028-6-6": "현충일",
@@ -1324,9 +1393,8 @@ function doPost(e) {
         if (m.transfers && m.transfers.length > 0) {
             for (let i = 0; i < m.transfers.length; i++) {
                 const t = m.transfers[i];
-                const tYMD = toFullDateNum(year, month, day);
-                const transYMD = toFullDateNum(t.year || 2026, t.month, t.day || 1);
-                if (targetYMD >= transYMD) {
+                const tYMD = toFullDateNum(t.year || 2026, t.month, t.day || 1);
+                if (targetYMD >= tYMD) {
                     currentTeam = t.toTeam;
                 }
             }
@@ -1995,8 +2063,8 @@ function doPost(e) {
         });
     }
 
-    // [v1.1.2] 빠른 연결을 위한 로컬 캐시 저장/복원 헬퍼 (테스트 전용 분리 키)
-    const LOCAL_SHEET_CACHE_KEY = "work_env_test_sheet_cache_v1";
+    // [v1.1.2] 빠른 연결을 위한 로컬 캐시 저장/복원 헬퍼
+    const LOCAL_SHEET_CACHE_KEY = "work_env_sheet_cache_v1";
 
     function saveSheetCacheToLocal(titleStr) {
         try {
@@ -2440,7 +2508,7 @@ function doPost(e) {
                 </div>
                 <h1 class="text-lg font-bold mb-2">프로그램이 종료되었습니다</h1>
                 <p class="text-xs text-slate-400 max-w-md leading-relaxed mb-6">
-                    ${escapeHtml(reasonMsg || '구글 시트 [작업환경측정 테스트]와 연동되지 않아 프로그램 사용이 중단되었습니다.')}
+                    ${escapeHtml(reasonMsg || '구글 시트 [작업환경측정 일정표]와 연동되지 않아 프로그램 사용이 중단되었습니다.')}
                 </p>
                 <button type="button" onclick="location.reload()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 rounded-lg text-xs font-semibold transition">
                     다시 연결 시도하기
@@ -2464,18 +2532,13 @@ function doPost(e) {
     window.onload = function() {
         initTodayMonth();
         initEventListeners();
-        loadInitialSampleData();
+        initEmptySheets();
         renderYearSelect();
         renderSheetTabs();
         refreshUI(true);
         createBaseSnapshot();
 
-        // 테스트용 구글 시트 URL이 내장되어 있으므로 접속 즉시 자동 연결
-        if (googleScriptUrl) {
-            connectAndLoadGoogleSheet(false);
-        } else {
-            openStartupFileModal();
-        }
+        openStartupFileModal();
     };
 
     function initTodayMonth() {
@@ -2535,7 +2598,7 @@ function doPost(e) {
 
         document.getElementById('myMemberFilterSelect')?.addEventListener('change', (e) => {
             selectedMyMemberFilter = e.target.value;
-            try { localStorage.setItem("work_env_test_my_member_filter", selectedMyMemberFilter); } catch (err) {}
+            try { localStorage.setItem("work_env_my_member_filter", selectedMyMemberFilter); } catch (err) {}
             renderTeamHeader();
             renderAllScheduleViews();
             if (selectedMyMemberFilter !== "ALL") {
@@ -2575,11 +2638,7 @@ function doPost(e) {
                 return;
             }
             googleScriptUrl = val;
-            try {
-                localStorage.setItem("work_env_test_google_script_url_v1", val);
-                localStorage.removeItem(LOCAL_SHEET_CACHE_KEY);
-            } catch (e) {}
-            isSheetConnected = false;
+            try { localStorage.setItem("work_env_google_script_url", val); } catch (e) {}
             updateScriptUrlStatusUI(true);
             connectAndLoadGoogleSheet(false);
         });
@@ -2588,9 +2647,7 @@ function doPost(e) {
             const inputVal = document.getElementById('googleScriptUrlInput')?.value.trim();
             if (inputVal && inputVal.startsWith('https://script.google.com/')) {
                 googleScriptUrl = inputVal;
-                try {
-                    localStorage.setItem("work_env_test_google_script_url_v1", inputVal);
-                } catch (e) {}
+                try { localStorage.setItem("work_env_google_script_url", inputVal); } catch (e) {}
                 updateScriptUrlStatusUI(true);
             }
             connectAndLoadGoogleSheet(false);
@@ -2685,7 +2742,7 @@ function doPost(e) {
         });
     }
 
-    function loadInitialSampleData() {
+    function initEmptySheets() {
         sheetsList.forEach(name => {
             monthlyDataStore[name] = {};
         });
@@ -3358,6 +3415,8 @@ function doPost(e) {
             }
 
             if (
+                Boolean(it1.isSupportLinked) !== Boolean(it2.isSupportLinked) ||
+                (it1.parentMember || "") !== (it2.parentMember || "") ||
                 (it1.text || "") !== (it2.text || "") ||
                 (it1.support || "") !== (it2.support || "") ||
                 (it1.category || "일반") !== (it2.category || "일반") ||
@@ -3376,7 +3435,7 @@ function doPost(e) {
         const parsedNames = [];
 
         Object.keys(sheetsObj).forEach(sheetName => {
-            if (sheetName.startsWith('_')) return;
+            if (!isMonthSheetName(sheetName)) return; // 월 시트(2026-01월)만 해석
             const parsedYM = parseSheetYearMonth(sheetName);
             if (parsedYM.year <= 2025) return; // 2025년 이하 시트 무시
             parsedNames.push(sheetName);
@@ -3390,6 +3449,7 @@ function doPost(e) {
             const targetMatrix = {};
             const colIndexMap = {};
             let headerRowIdx = -1;
+            let dateColIdx = 0;
 
             const yearNum = parsedYM.year;
             const monthNum = parsedYM.month;
@@ -3411,6 +3471,8 @@ function doPost(e) {
 
                 if (matchCount >= 2) {
                     headerRowIdx = r;
+                    const dIdx = row.findIndex(cell => String(cell || '').replace(/\s+/g, '') === '일자');
+                    dateColIdx = dIdx >= 0 ? dIdx : 0;
                     break;
                 }
             }
@@ -3420,13 +3482,11 @@ function doPost(e) {
                     const row = rawRows[r];
                     if (!row) continue;
 
+                    // 날짜는 '일자' 열에서만 읽는다 (담당자 칸의 숫자를 날짜로 오인하지 않음)
                     let dayNum = null;
-                    for (let c = 0; c < 2; c++) {
-                        const val = String(row[c] || "").replace(/[^0-9]/g, '');
-                        if (val && Number(val) >= 1 && Number(val) <= 31) {
-                            dayNum = parseInt(val, 10);
-                            break;
-                        }
+                    const dayMatch = String(row[dateColIdx] || "").match(/^\s*(\d{1,2})\s*(?:일|\(|$)/);
+                    if (dayMatch && Number(dayMatch[1]) >= 1 && Number(dayMatch[1]) <= 31) {
+                        dayNum = parseInt(dayMatch[1], 10);
                     }
 
                     if (dayNum) {
@@ -3569,7 +3629,7 @@ function doPost(e) {
         const priorityParsed = parseGoogleSheetRowsData(prioritySheetsObj, teamMembers);
 
         sheetsList = Object.keys(sheetsObj)
-            .filter(s => !s.startsWith('_') && parseSheetYearMonth(s).year >= 2026);
+            .filter(s => isMonthSheetName(s) && parseSheetYearMonth(s).year >= 2026);
         ensureYearSheetsExist(todayYear);
 
         if (!isBackgroundSync) {
@@ -3616,6 +3676,7 @@ function doPost(e) {
             createBaseSnapshot();
             saveSheetCacheToLocal(titleStr);
             renderAllScheduleViews();
+            applyPendingDeepLink();
         }, 30);
     }
 
@@ -3636,7 +3697,7 @@ function doPost(e) {
             teamMembers = Array.isArray(cachedData.teamMembers) && cachedData.teamMembers.length > 0 ? cachedData.teamMembers : teamMembers;
             invalidateMemberCache();
             monthlyDataStore = cachedData.monthlyDataStore || {};
-            sheetsList = cachedData.sheetsList || sheetsList;
+            sheetsList = (cachedData.sheetsList || sheetsList).filter(isMonthSheetName);
 
             const realToday = new Date();
             currentYear = realToday.getFullYear() || 2026;
@@ -3681,8 +3742,11 @@ function doPost(e) {
                 throw new Error("구글 시트 데이터 형식이 올바르지 않습니다. Apps Script 코드를 다시 확인해주세요.");
             }
 
+            if (json.service && json.service !== 'schedule') {
+                throw new Error("이 URL은 일정표용이 아닙니다. (업무관리용 웹 앱 URL이 아닌지 확인해 주세요.)");
+            }
             const titleStr = (json.title || "").trim();
-            if (titleStr && !titleStr.includes("작업환경측정") && !titleStr.includes("일정표") && !titleStr.includes("테스트")) {
+            if (titleStr && !titleStr.includes("작업환경측정") && !titleStr.includes("일정표")) {
                 throw new Error(`연결된 시트 이름("${titleStr}")이 "${TARGET_SPREADSHEET_TITLE}"가 아닙니다.`);
             }
 
@@ -3717,15 +3781,16 @@ function doPost(e) {
     }
 
     async function detectExternalSheetChangesAndMerge() {
-        if (!googleScriptUrl) return { hasConflict: false, changes: [] };
+        if (!googleScriptUrl) return { hasConflict: false, changes: [], failed: true, reason: "웹 앱 URL이 없습니다." };
 
         try {
             const fetchUrl = `${googleScriptUrl}${googleScriptUrl.includes('?') ? '&' : '?'}t=${Date.now()}&r=${Math.random().toString(36).slice(2)}`;
             const response = await fetch(fetchUrl, { method: "GET", cache: "no-store", redirect: "follow" });
-            if (!response.ok) return { hasConflict: false, changes: [] };
+            if (!response.ok) return { hasConflict: false, changes: [], failed: true, reason: `HTTP 오류 (${response.status})` };
 
             const json = await response.json();
-            if (!json || !json.sheets) return { hasConflict: false, changes: [] };
+            if (!json || !json.sheets) return { hasConflict: false, changes: [], failed: true, reason: "구글 시트 응답 형식이 올바르지 않습니다." };
+            if (json.service && json.service !== 'schedule') return { hasConflict: false, changes: [], failed: true, reason: "일정표용이 아닌 웹 앱 URL입니다." };
 
             const { data: latestRemoteStore } = parseGoogleSheetRowsData(json.sheets, teamMembers);
             const detectedConflicts = [];
@@ -3738,7 +3803,7 @@ function doPost(e) {
             ]);
 
             candidateSheets.forEach(sheetName => {
-                if (sheetName.startsWith('_')) return;
+                if (!isMonthSheetName(sheetName)) return;
                 if (parseSheetYearMonth(sheetName).year <= 2025) return;
                 const baseSheet = baseSnapshotStore[sheetName] || {};
                 const latestSheet = latestRemoteStore[sheetName] || {};
@@ -3754,7 +3819,9 @@ function doPost(e) {
 
                     // 내가 수정한 칸(isUserModified)이면서, 내가 처음 불러왔을 때(baseEv)와 현재 구글 시트(latestEv)가 달라진 경우 = 진짜 중복 충돌!
                     if (isUserModified && !isEventEqual(baseEv, latestEv)) {
-                        const [day, member] = cellKey.split('_');
+                        const sepIdx = cellKey.indexOf('_');
+                        const day = cellKey.slice(0, sepIdx);
+                        const member = cellKey.slice(sepIdx + 1);
                         const myLocalEv = currentLocalSheet[cellKey];
 
                         if (latestEv) {
@@ -3805,7 +3872,42 @@ function doPost(e) {
             return { hasConflict: false, changes: [] };
         } catch (err) {
             console.warn("동시 수정 검사 중 경고:", err);
-            return { hasConflict: false, changes: [] };
+            return { hasConflict: false, changes: [], failed: true, reason: (err && err.message) || "구글 시트에 연결할 수 없습니다." };
+        }
+    }
+
+    // 업무관리 앱에서 넘어온 일정 등록 요청: 해당 날짜의 입력창을 미리 채워 열고, 저장은 사람이 직접 한다
+    function applyPendingDeepLink() {
+        const d = pendingDeepLink;
+        if (!d) return;
+        pendingDeepLink = null;
+        try { history.replaceState(null, "", location.pathname); } catch (e) {}
+        try {
+            if (d.year < 2026) { showToast("2026년 이전 날짜는 등록할 수 없습니다.", "error"); return; }
+            if (d.year !== currentYear) switchYear(d.year);
+            switchSheet(formatSheetName(d.year, d.month));
+
+            const monthMembers = getCachedMembers(d.month, d.year);
+            const target = monthMembers.find(m => m.name === d.member || m.oldName === d.member || getMemberNameForMonth(m, d.month, d.year) === d.member);
+            if (!target) { showToast(`담당자 "${d.member}"을(를) ${d.month}월 명단에서 찾지 못했습니다.`, "error"); return; }
+            const activeName = getMemberNameForMonth(target, d.month, d.year);
+
+            openCellModal(d.day, activeName, -1);
+            const cats = ["일반", "신규", "국고", "삼성건설", "연차"];
+            const cat = cats.includes(d.cat) ? d.cat : "일반";
+            document.querySelectorAll('input[name="eventCategory"]').forEach(r => { r.checked = (r.value === cat); });
+            const contentInput = document.getElementById('modalContent');
+            if (contentInput) contentInput.value = d.text;
+            const setNum = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
+            setNum('equipNoiseInput', d.noise);
+            setNum('equipHighFlowInput', d.high);
+            setNum('equipLowFlowInput', d.low);
+            refreshSupportCheckboxesUI(activeName, d.supports);
+            handleCategoryChange();
+            showToast("업무관리에서 전달된 일정입니다. 내용을 확인하고 저장해 주세요.", "info");
+        } catch (e) {
+            console.warn("일정 등록 요청 처리 오류:", e);
+            showToast("전달된 일정을 입력창에 채우지 못했습니다. 직접 입력해 주세요.", "error");
         }
     }
 
@@ -3875,6 +3977,11 @@ function doPost(e) {
         try {
             // 저장 직전 최신 구글 시트를 조회하여 다른 직원이 먼저 저장한 내역과 충돌 여부 검사
             const checkResult = await detectExternalSheetChangesAndMerge();
+            if (checkResult.failed) {
+                // 최신 시트를 확인하지 못한 채 덮어쓰면 다른 사람의 입력을 지울 수 있으므로 저장을 중단한다
+                showToast(`최신 구글 시트를 확인하지 못해 저장을 중단했습니다. (${checkResult.reason}) 잠시 후 다시 저장해 주세요.`, "error");
+                return;
+            }
             if (checkResult.hasConflict) {
                 showConflictModal(checkResult.changes, checkResult.title);
                 return;
@@ -3890,6 +3997,58 @@ function doPost(e) {
         }
     }
 
+    // 저장 요청: 서버 응답(status: success)을 확인한다. 응답을 읽지 못하면 시트를 다시 읽어 실제 반영 여부를 검증한다.
+    async function postSheetPayload(bodyObj, targetSheets) {
+        let res;
+        try {
+            res = await fetch(googleScriptUrl, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify(bodyObj),
+                redirect: "follow"
+            });
+        } catch (netErr) {
+            const ok = await verifySavedByReload(targetSheets);
+            if (ok) return { status: 'success', verified: true };
+            throw new Error("서버 응답을 받지 못했고 시트에도 반영되지 않았습니다. Apps Script를 새 버전으로 배포했는지, 네트워크를 확인해 주세요.");
+        }
+        if (!res.ok) throw new Error(`서버 오류 (HTTP ${res.status})`);
+        let json = null;
+        try { json = await res.json(); } catch (e) { json = null; }
+        if (!json) {
+            const ok = await verifySavedByReload(targetSheets);
+            if (ok) return { status: 'success', verified: true };
+            throw new Error("서버 응답을 해석하지 못했습니다. 웹 앱 URL과 배포 권한을 확인해 주세요.");
+        }
+        if (json.service && json.service !== 'schedule') throw new Error("일정표용이 아닌 웹 앱 URL입니다.");
+        if (json.status !== 'success') throw new Error(json.message || "서버가 저장을 거부했습니다.");
+        return json;
+    }
+
+    async function verifySavedByReload(targetSheets) {
+        try {
+            const fetchUrl = `${googleScriptUrl}${googleScriptUrl.includes('?') ? '&' : '?'}t=${Date.now()}&v=1`;
+            const response = await fetch(fetchUrl, { method: "GET", cache: "no-store", redirect: "follow" });
+            if (!response.ok) return false;
+            const json = await response.json();
+            if (!json || !json.sheets) return false;
+            const { data: remote } = parseGoogleSheetRowsData(json.sheets, teamMembers);
+            return targetSheets.every(sheetName => {
+                if (!isMonthSheetName(sheetName)) return true;
+                const remoteSheet = remote[sheetName];
+                if (!remoteSheet) return false;
+                const localSheet = monthlyDataStore[sheetName] || {};
+                const keys = new Set([...Object.keys(remoteSheet), ...Object.keys(localSheet)]);
+                for (const k of keys) {
+                    if (!isEventEqual(remoteSheet[k], localSheet[k])) return false;
+                }
+                return true;
+            });
+        } catch (e) {
+            return false;
+        }
+    }
+
     async function executeGoogleSheetSavePipeline() {
         try {
             if (currentSheetName) {
@@ -3902,13 +4061,13 @@ function doPost(e) {
             // [v1.1.1 저장 속도 최적화]
             // 인원 구조 변경 시에는 전체 유효 시트 동기화, 일반 일정 수정 시에는 변경된 시트(dirtySheets)만 선별 전송
             const allValidSheets = sheetsList
-                .filter(s => !s.startsWith('_') && parseSheetYearMonth(s).year >= 2026);
+                .filter(s => isMonthSheetName(s) && parseSheetYearMonth(s).year >= 2026);
 
             let targetSheets = [];
             if (isMemberStructureDirty) {
                 targetSheets = allValidSheets;
             } else if (dirtySheets.size > 0) {
-                targetSheets = Array.from(dirtySheets).filter(s => !s.startsWith('_') && parseSheetYearMonth(s).year >= 2026);
+                targetSheets = Array.from(dirtySheets).filter(s => isMonthSheetName(s) && parseSheetYearMonth(s).year >= 2026);
             } else {
                 targetSheets = [currentSheetName];
             }
@@ -4056,24 +4215,19 @@ function doPost(e) {
                 ["TEAM_MEMBERS", JSON.stringify(teamMembers)]
             ];
 
-            await fetch(googleScriptUrl, {
-                method: "POST",
-                mode: "no-cors",
-                headers: { "Content-Type": "text/plain;charset=utf-8" },
-                body: JSON.stringify({
-                    sheets: sheetsPayload,
-                    styles: stylesPayload
-                })
-            });
+            const saveResult = await postSheetPayload({ sheets: sheetsPayload, styles: stylesPayload }, targetSheets);
+            if (saveResult && Array.isArray(saveResult.skipped) && saveResult.skipped.length > 0) {
+                console.warn("서버가 건너뛴 시트:", saveResult.skipped);
+            }
 
-            lastLocalSaveTimestamp = Date.now();
             createBaseSnapshot();
             saveSheetCacheToLocal(TARGET_SPREADSHEET_TITLE);
             const savedSheetsLabel = targetSheets.length === 1 ? `[${targetSheets[0]}]` : `[${targetSheets.length}개 시트]`;
             showToast(`구글 시트 ${savedSheetsLabel}에 초고속 저장되었습니다!`, "success");
         } catch (err) {
             console.error("Google Sheet 저장 오류:", err);
-            showToast("구글 시트 저장 중 네트워크 오류가 발생했습니다.", "error");
+            // 저장 실패: 수정 기록(dirty)과 기준 스냅샷을 그대로 두어 내 입력이 사라지지 않게 한다
+            showToast(`구글 시트 저장에 실패했습니다. ${err && err.message ? err.message : ''}`.trim(), "error");
         }
     }
 
